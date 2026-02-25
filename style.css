@@ -1,5 +1,6 @@
 body {
     margin: 0px;
+    background-color: #f5f7fb;
 }
 
 #main {
@@ -17,7 +18,7 @@ body {
     margin: 1px;
     min-height: 96vh;
 
-    background-color: plum;
+    background-color: #f5f7fb;
     color: black;
 
     font-size: 1rem;
@@ -36,6 +37,7 @@ body {
     font-size: 1rem;
     font-family: cursive;
     border-radius: 10px;
+    background-color: #f5f7fb;
 }
 
 h1 {
@@ -58,7 +60,7 @@ h1 {
 }
 
 #response {
-    background-color: #f5f5f5;
+    background-color: #ffffff;
     width: 100%;
     min-height: 80px;
     max-height: 30vh;
@@ -67,6 +69,7 @@ h1 {
     overflow-y: auto;
     border-radius: 10px;
     font-family: cursive;
+    border: 1px solid #e5e7eb;
 }
 
 #query {
@@ -81,12 +84,13 @@ h1 {
     font-size: 1rem;
     font-family: cursive;
     border-radius: 10px;
+    background-color: #6366f1;
 }
 
 #input {
     font-size: 1rem;
     font-family: cursive;
-    border: 1.5px solid black;
+    border: 1.5px solid #e5e7eb;
     border-radius: 10px;
     width: 100%;
     max-width: 500px;
@@ -105,11 +109,13 @@ h1 {
     width: 50px;
     height: 50px;
     border-radius: 50%;
+
+    background-color: #f5f7fb;
 }
 
 #image {
     width: 10rem;
-    border: 2px solid black;
+    border: 2px solid #6366f1;
     border-radius: 50%;
     display: block;
 }
@@ -121,5 +127,5 @@ h1 {
 
 .speaking {
     transform: scale(1.1);
-    filter: drop-shadow(0 0 10px rgb(238, 17, 17));
+    filter: drop-shadow(0 0 12px rgb(74, 112, 240));
 }
