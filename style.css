@@ -43,6 +43,8 @@ body {
 h1 {
     margin: 0;
     font-family: cursive;
+    font-weight: 600;
+    letter-spacing: 0.3px;
 }
 
 #history {
