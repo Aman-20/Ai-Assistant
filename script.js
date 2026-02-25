@@ -8,6 +8,21 @@ let stop = document.querySelector("#stop");
 let clear = document.querySelector("#clear");
 let response = document.querySelector("#response");
 let volume = document.querySelector("#volume");
+let avatar = document.querySelector("#image");
+
+//enable and disable tovoice function when volume button click
+let vol = false;
+volume.addEventListener("click", () => {
+    if (vol) {
+        console.log("voice enabled");
+        vol = false;
+        volume.innerText = "🔊"
+    } else {
+        console.log("voice disabled");
+        vol = true;
+        volume.innerText = "🔈";
+    }
+})
 
 //clear response 
 clear.addEventListener("click", () => {
@@ -33,9 +48,10 @@ recognition.onerror = (event) => {
 }
 
 recognition.onend = () => {
-    ask.innerText = "speak";
     listening = false;
-    console.log("recognition ended ");
+    ask.classList.add("idle");
+    ask.classList.remove("speaking");
+    console.log("Recognition ended");
 }
 
 let listening = false;
@@ -43,25 +59,58 @@ ask.addEventListener("click", () => {
     if (processing) return;
 
     if (!listening) {
-        listening = true;
-        recognition.start();
+        //stop speech when user click to speak
         speechSynthesis.cancel();
-        ask.innerText = "👦";
+        avatar.classList.remove("speaking");
+        avatar.classList.add("idle");
+
+        recognition.start();
+        listening = true;
+
+        //add classlist when listening 
+        ask.classList.add("speaking");
+        ask.classList.remove("idle");
         console.log("Recognition started");
+
     } else {
-        ask.innerText = "speak";
-        recognition.stop();
-        console.log("stopping.... ");
+        recognition.abort();
+        listening = false;
+
+        //add classlist when stopped listening
+        ask.classList.add("idle");
+        ask.classList.remove("speaking");
+        console.log("Recognition stopped");
+
     }
 });
 
 // text to voice code 
 function toVoice(text) {
+    //return when voice is diabled
+    if (vol) return;
+
     console.log("speaking...");
+
+    // reset class list and previous text
+    avatar.classList.remove("speaking");
+    avatar.classList.add("idle");
     speechSynthesis.cancel();
+
     const suno = new SpeechSynthesisUtterance(text);
     suno.rate = 1.1;
     suno.pitch = 1;
+
+    // 🟢 when speaking starts
+    suno.onstart = () => {
+        avatar.classList.add("speaking");
+        avatar.classList.remove("idle");
+    };
+
+    // 🔴 when speaking ends
+    suno.onend = () => {
+        avatar.classList.remove("speaking");
+        avatar.classList.add("idle");
+    };
     speechSynthesis.speak(suno);
 }
 
@@ -95,31 +144,38 @@ async function runTest(answer) {
         //user can send another request after text appear
         processing = false;
         send.innerText = "send";
-        ask.innerText = "speak";
+        ask.innerText = "🎧";
 
 
     } catch (error) {
         console.error("API Error:", error);
-        response.innerHTML += `<div><b>🤖:Some Error Occured! Try Again Later.....</b></div>`;
+        response.innerHTML += `<div>🤖:Some Error Occured! Try Again Later.....</div>`;
         response.scrollTop = response.scrollHeight;
         toVoice("I am Not feeling Well!");
+
         //user can send another request after error
         processing = false;
         send.innerText = "send";
-        ask.innerText = "speak";
+        ask.innerText = "🎧";
     }
 }
 
 
 // send text to response section and Ai
 send.addEventListener("click", () => {
-    if (input.value === "") return;
+    if (!input.value.trim()) return;
     if (processing) return;
 
-    //when send response speech will stop 
+    //when send, response speech will stop 
     speechSynthesis.cancel();
+    avatar.classList.remove("speaking");
+    avatar.classList.add("idle");
+
     //And speech recognition will also stop
-    recognition.stop();
+    recognition.abort();
+    listening = false;
+    ask.classList.add("idle");
+    ask.classList.remove("speaking");
 
     response.innerHTML += `<div><b>👦:</b> ${input.value.trim()}</div>`;
     runTest(input.value.trim());
@@ -130,4 +186,6 @@ send.addEventListener("click", () => {
 // stop the response
 stop.addEventListener("click", () => {
     speechSynthesis.cancel();
+    avatar.classList.remove("speaking");
+    avatar.classList.add("idle");
 })
